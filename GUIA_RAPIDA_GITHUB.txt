@@ -1,0 +1,123 @@
+╔════════════════════════════════════════════════════════════════╗
+║          GUÍA RÁPIDA PARA SUBIR TU PROYECTO A GITHUB          ║
+╚════════════════════════════════════════════════════════════════╝
+
+📋 PASOS A SEGUIR:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PASO 1: CREAR REPOSITORIO EN GITHUB
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Ve a: https://github.com/new
+
+2. Llena los datos:
+   ✅ Repository name: DEBER4-POO-Python
+   ✅ Description: Sistema de Gestión de Vehículos con POO en Python
+   ✅ Public o Private (tu elección)
+   ❌ NO marques "Add a README file"
+   ❌ NO agregues .gitignore
+   ❌ NO agregues licencia
+
+3. Click en "Create repository"
+
+4. COPIA LA URL que aparece (algo como):
+   https://github.com/TU_USUARIO/DEBER4-POO-Python.git
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PASO 2: EJECUTAR EL SCRIPT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Doble click en: subir_a_github.bat
+
+2. Sigue las instrucciones en pantalla
+
+3. Pega la URL cuando te lo pida
+
+4. ¡Listo!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ALTERNATIVA: COMANDOS MANUALES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Abre Git Bash o CMD en esta carpeta y ejecuta:
+
+# 1. Agregar archivos
+git add .
+
+# 2. Crear commit
+git commit -m "Subir proyecto de POO - Sistema de Gestión de Vehículos"
+
+# 3. Configurar remoto (reemplaza TU_USUARIO con tu usuario)
+git remote add origin https://github.com/TU_USUARIO/DEBER4-POO-Python.git
+
+# 4. Subir a GitHub
+git branch -M main
+git push -u origin main
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ARCHIVOS QUE SE SUBIRÁN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ DEBER4.py                  - Código principal
+✅ README.md                  - Documentación
+✅ INSTRUCCIONES_GITHUB.md    - Instrucciones
+✅ DIAGRAMA_UML.txt           - Diagrama UML
+✅ RESUMEN_EJECUTIVO.txt      - Resumen
+✅ INDICE_COMPLETO.txt        - Índice
+✅ QUICK_REFERENCE.txt        - Referencia rápida
+✅ .gitignore                 - Configuración Git
+
+❌ __pycache__/               - (Ignorado por .gitignore)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SOLUCIÓN DE PROBLEMAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ Error: "Git no está instalado"
+   → Instala Git: https://git-scm.com/download/win
+
+❌ Error: "remote origin already exists"
+   → Ejecuta: git remote remove origin
+   → Luego vuelve a intentar
+
+❌ Error: "Permission denied"
+   → Necesitas autenticarte con GitHub
+   → Usa GitHub Desktop o configura SSH
+
+❌ Error: "Updates were rejected"
+   → El repo remoto tiene cambios
+   → Ejecuta: git pull origin main --allow-unrelated-histories
+   → Luego: git push -u origin main
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DESPUÉS DE SUBIR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Verifica en tu navegador:
+   https://github.com/TU_USUARIO/DEBER4-POO-Python
+
+2. Tu README.md se mostrará automáticamente
+
+3. Comparte el link con tu profesor/compañeros
+
+4. Para futuras actualizaciones:
+   git add .
+   git commit -m "Descripción de cambios"
+   git push
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RECURSOS ÚTILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔗 GitHub Desktop (más fácil):
+   https://desktop.github.com/
+
+🔗 Guía de Git en español:
+   https://git-scm.com/book/es/v2
+
+🔗 Markdown Guide (para README):
+   https://www.markdownguide.org/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+¡ÉXITO CON TU PROYECTO! 🚀

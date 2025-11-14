@@ -1,0 +1,132 @@
+"""
+DIAGRAMA UML - Sistema de Vehículos
+
+Relación de Herencia e Composición:
+
+                        ┌─────────────────────────────┐
+                        │         Motor               │
+                        ├─────────────────────────────┤
+                        │ - tipo: str                 │
+                        │ - potencia: int             │
+                        ├─────────────────────────────┤
+                        │ + encender_motor(): void    │
+                        │ + detener_motor(): void     │
+                        │ + __str__(): str            │
+                        └─────────────────────────────┘
+                                    ▲
+                                    │ 1..*
+                                    │ (Composición)
+                                    │
+                    ┌───────────────┴───────────────┐
+                    │                               │
+        ┌─────────────────────────┐   ┌─────────────────────────┐
+        │     Automovil           │   │    Motocicleta          │
+        ├─────────────────────────┤   ├─────────────────────────┤
+        │ - numero_puertas: int   │   │ - cilindraje: int       │
+        │ - motor: Motor          │   │ - motor: Motor          │
+        ├─────────────────────────┤   ├─────────────────────────┤
+        │ + abrir_maletero()      │   │ + hacer_caballito()     │
+        │ + tocar_claxon()        │   │ + usar_patada_arranque()│
+        │ + __str__(): str        │   │ + __str__(): str        │
+        └─────────────────────────┘   └─────────────────────────┘
+                    △                          △
+                    │                          │
+                    │ Herencia                 │ Herencia
+                    │                          │
+                    └────────────┬─────────────┘
+                                 │
+                    ┌────────────────────────────┐
+                    │      Vehiculo (Abstract)   │
+                    ├────────────────────────────┤
+                    │ - marca: str               │
+                    │ - modelo: str              │
+                    │ - anio: int                │
+                    ├────────────────────────────┤
+                    │ + encender(): void         │
+                    │ + apagar(): void           │
+                    │ + __str__(): str           │
+                    │ + get_marca(): str         │
+                    │ + set_marca(str): void     │
+                    │ + get_modelo(): str        │
+                    │ + set_modelo(str): void    │
+                    │ + get_anio(): str          │
+                    │ + set_anio(str): void      │
+                    └────────────────────────────┘
+
+
+RELACIONES:
+-----------
+
+1. HERENCIA (is-a):
+   - Automovil ES UN Vehiculo
+   - Motocicleta ES UN Vehiculo
+
+2. COMPOSICIÓN (has-a):
+   - Automovil TIENE UN Motor
+   - Motocicleta TIENE UN Motor
+
+3. ENCAPSULAMIENTO:
+   - Todos los atributos son privados (_atributo)
+   - Acceso a través de @property (getter) y @setter (setter)
+
+4. POLIMORFISMO:
+   - Cada clase sobrescribe __str__() de su superclase
+   - Cada clase tiene sus propios métodos de comportamiento
+
+
+DESCRIPCIÓN DE CLASES:
+
+┌─ Motor ──────────────────────────────────────────────────────────┐
+│ Representa el motor de un vehículo                               │
+│                                                                   │
+│ Atributos:                                                       │
+│   - tipo (str): Tipo de combustible (Gasolina, Diesel, etc.)    │
+│   - potencia (int): Potencia en HP                              │
+│                                                                   │
+│ Métodos:                                                         │
+│   - encender_motor(): Enciende el motor e imprime mensaje       │
+│   - detener_motor(): Detiene el motor e imprime mensaje         │
+│   - __str__(): Retorna cadena con información del motor         │
+└──────────────────────────────────────────────────────────────────┘
+
+┌─ Vehiculo (Superclase) ────────────────────────────────────────┐
+│ Clase base abstracta para todos los vehículos                   │
+│                                                                   │
+│ Atributos:                                                       │
+│   - marca (str): Marca del vehículo                             │
+│   - modelo (str): Modelo del vehículo                           │
+│   - anio (int): Año de fabricación                              │
+│                                                                   │
+│ Métodos:                                                         │
+│   - encender(): Enciende el vehículo                            │
+│   - apagar(): Apaga el vehículo                                 │
+│   - __str__(): Retorna información del vehículo                 │
+│   - Propiedades (getter/setter) para marca, modelo, anio        │
+└──────────────────────────────────────────────────────────────────┘
+
+┌─ Automovil (Subclase de Vehiculo) ─────────────────────────────┐
+│ Representa un automóvil con características específicas          │
+│                                                                   │
+│ Atributos adicionales:                                           │
+│   - numero_puertas (int): Cantidad de puertas                   │
+│   - motor (Motor): Objeto Motor (Composición)                   │
+│                                                                   │
+│ Métodos adicionales:                                             │
+│   - abrir_maletero(): Abre el maletero del auto                │
+│   - tocar_claxon(): Toca el claxon                              │
+│   - __str__(): Sobrescribe str() de Vehiculo                    │
+└──────────────────────────────────────────────────────────────────┘
+
+┌─ Motocicleta (Subclase de Vehiculo) ────────────────────────────┐
+│ Representa una motocicleta con características específicas       │
+│                                                                   │
+│ Atributos adicionales:                                           │
+│   - cilindraje (int): Cilindraje en cc                          │
+│   - motor (Motor): Objeto Motor (Composición)                   │
+│                                                                   │
+│ Métodos adicionales:                                             │
+│   - hacer_caballito(): La moto hace un caballito               │
+│   - usar_patada_arranque(): Usa el patada de arranque          │
+│   - __str__(): Sobrescribe str() de Vehiculo                    │
+└──────────────────────────────────────────────────────────────────┘
+"""
